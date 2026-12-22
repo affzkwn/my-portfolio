@@ -1,39 +1,20 @@
 {
-  "name": "my-portfolio",
-  "version": "0.1.0",
+  "name": "afif-zakwan-portfolio",
+  "version": "1.0.0",
   "private": true,
-  "dependencies": {
-    "@testing-library/jest-dom": "^5.15.0",
-    "@testing-library/react": "^11.2.7",
-    "@testing-library/user-event": "^12.8.3",
-    "react": "^17.0.2",
-    "react-dom": "^17.0.2",
-    "react-scripts": "4.0.3",
-    "react-spinners": "^0.11.0",
-    "web-vitals": "^1.1.2"
-  },
+  "description": "Static portfolio site served from docs/ via GitHub Pages",
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "test": "node --test tests/*.test.mjs",
+    "lint:html": "html-validate docs/index.html",
+    "format:check": "prettier --check \"docs/**/*.{html,css}\" \"scripts/**/*.mjs\" \"tests/**/*.mjs\"",
+    "review": "node scripts/review.mjs",
+    "ci": "npm run test && npm run lint:html && npm run format:check && npm run review"
   },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
+  "devDependencies": {
+    "html-validate": "11.30.0",
+    "prettier": "3.10.3"
   },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+  "engines": {
+    "node": ">=20"
   }
 }
